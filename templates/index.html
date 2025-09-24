@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Dropi</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      width: 350px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+    input {
+      background: #2c2c2c;
+      color: #fff;
+    }
+    button {
+      background: #03dac6;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00c4a7;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #2c2c2c;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Calculadora Dropi</h1>
+    <form method="POST">
+      <input type="number" step="0.01" name="cp" placeholder="Costo producto (USD)" required>
+      <input type="number" step="0.01" name="ce" placeholder="Costo envío (USD)" required>
+      <input type="number" step="0.01" name="ads" placeholder="Publicidad (USD)" required>
+      <input type="number" step="0.01" name="cd" placeholder="Comisión Dropi (%)" required>
+      <input type="number" step="0.01" name="m" placeholder="Margen deseado (%)" required>
+      <input type="number" step="0.01" name="pv" placeholder="Precio de venta (opcional)">
+      <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado %}
+      <div class="result">
+        {% if resultado.error %}
+          <p>{{ resultado.error }}</p>
+        {% else %}
+          <p><b>Precio mínimo:</b> ${{ resultado.pmv }}</p>
+          <p><b>Precio recomendado:</b> ${{ resultado.pr }}</p>
+          {% if resultado.gn is not none %}
+            <p><b>Ganancia neta:</b> ${{ resultado.gn }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
